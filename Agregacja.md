@@ -6,10 +6,10 @@ Zachowania zwierząt (np. karaluchy, ryby, bakterie).
 
 Jak działa:
 
-Roboty poruszają się losowo.
-Po napotkaniu innych:
-z pewnym prawdopodobieństwem dołączają do grupy lub ją opuszczają.
-Element losowości pomaga ostatecznie utworzyć jedną dużą grupę.
+> Roboty poruszają się losowo.
+> Po napotkaniu innych:
+> z pewnym prawdopodobieństwem dołączają do grupy lub ją opuszczają.
+> Element losowości pomaga ostatecznie utworzyć jedną dużą grupę.
 
 Podejścia:
 
