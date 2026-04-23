@@ -1,7 +1,7 @@
 ## Formowanie łańcucha (chain formation)
 
 **Formowanie łańcucha** to zachowanie kolektywne w robotyce rojowej, w którym roboty autonomicznie ustawiają się tak, aby utworzyć strukturę łączącą dwa wybrane punkty w środowisku. Powstały łańcuch może być wykorzystywany jako ścieżka nawigacyjna lub system monitoringu.
-<img width="1331" height="671" alt="image" src="https://github.com/user-attachments/assets/55490208-9bea-486c-9dfa-cf23ae19dbf7" />
+<img width="1332" height="679" alt="image" src="https://github.com/user-attachments/assets/c7efdaee-0b04-4efd-a59c-d980aef97f31" />
 
 ### Inspiracja biologiczna
 Zachowanie to jest inspirowane koloniami mrówek, które tworzą żywe łańcuchy łączące gniazdo z obszarami żerowania, umożliwiając efektywną eksplorację i transport zasobów.
