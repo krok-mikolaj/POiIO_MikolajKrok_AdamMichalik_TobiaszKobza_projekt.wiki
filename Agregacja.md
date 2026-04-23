@@ -19,5 +19,7 @@ Sztuczna ewolucja – uczenie parametrów (np. sieci neuronowej).
 Kluczowa idea:
 Proste lokalne decyzje → globalne skupienie.
 
+Przykłady rozwiązań:
+
 <img width="512" height="188" alt="image" src="https://github.com/user-attachments/assets/7eecad44-1536-43cb-9323-339ff2422616" />
-<img width="1000" height="667" alt="image" src="https://github.com/user-attachments/assets/32225beb-2174-44f9-b9ac-a8adcd07ea5e" />
+<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/32225beb-2174-44f9-b9ac-a8adcd07ea5e" />
