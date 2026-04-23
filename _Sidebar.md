@@ -6,6 +6,6 @@
 
 * [pomysł 3](trzecie)
 
-* [pomysł 4](Samoorganizacja i morfogeneza %5BSelf‐assembly & Morphogenesis%5D)
+* [Samoorganizacja i morfogeneza](Samoorganizacja-i-morfogeneza-%5BSelf‐assembly-&-Morphogenesis%5D)
 
 * [pomysł 5](5)
