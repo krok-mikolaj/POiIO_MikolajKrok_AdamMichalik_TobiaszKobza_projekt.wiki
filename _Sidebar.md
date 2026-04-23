@@ -8,4 +8,4 @@
 
 * [Samoorganizacja i morfogeneza](Samoorganizacja-i-morfogeneza-%5BSelf‐assembly-&-Morphogenesis%5D)
 
-* [pomysł 5](5)
+* [Grupowanie i składanie obiektów](Grupowanie-i-składanie-obiektów)
