@@ -4,7 +4,7 @@
 
 * [drugie](%5BCaseStudy%5D-drugie)
 
-* [pomysł 3](trzecie)
+* [Formowanie łańcucha (chain formation)](Formowanie łańcucha (chain formation))
 
 * [Samoorganizacja i morfogeneza](Samoorganizacja-i-morfogeneza-%5BSelf‐assembly-&-Morphogenesis%5D)
 
