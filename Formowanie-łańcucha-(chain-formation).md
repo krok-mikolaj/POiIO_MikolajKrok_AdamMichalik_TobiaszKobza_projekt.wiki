@@ -11,6 +11,7 @@ Najczęściej stosowane metody realizacji:
 - **Probabilistyczne automaty stanów (PFSM)** – roboty przełączają się między stanami na podstawie lokalnych informacji i probabilistycznych reguł.
 - **Podejście oparte na fizyce wirtualnej** – roboty oddziałują poprzez wirtualne siły, utrzymując określone odległości.
 - **Sztuczna ewolucja** – zachowania są automatycznie generowane i optymalizowane (np. z użyciem algorytmów ewolucyjnych).
+<img width="1255" height="646" alt="image" src="https://github.com/user-attachments/assets/fb201448-4dae-4d5e-963c-d5b18f7433e8" />
 
 ### Mechanizmy działania
 W wielu implementacjach roboty przyjmują dynamiczne role:
