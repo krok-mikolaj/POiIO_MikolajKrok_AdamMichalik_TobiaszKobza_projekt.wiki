@@ -25,5 +25,5 @@ Role mogą się zmieniać w czasie w zależności od lokalnych warunków (np. br
 - Struktury zależne od geometrii środowiska (np. korytarze),
 - Systemy wykorzystujące komunikację lokalną (np. sygnały świetlne LED).
 
-### Znaczenie
+### Podsumowanie
 Formowanie łańcucha jest skalowalnym i odpornym mechanizmem organizacji roju, umożliwiającym realizację zadań wymagających połączenia odległych punktów bez centralnego sterowania.
