@@ -4,7 +4,7 @@
 
 * [Tworzenie formacji](%5BCaseStudy%5D-Pattern formation)
 
-* [Formowanie łańcucha](%5BCaseStudy%5D-Chain formation)
+* [Formowanie łańcucha](%5BCaseStudy%5D-Chain-formation)
 
 * [Samoorganizacja i morfogeneza](%5BCaseStudy%5D-Self-assembly and morphogenesis)
 
