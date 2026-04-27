@@ -8,6 +8,8 @@ Wyróżnia się dwa główne typy:
 
 Zachowania te stanowią podstawę procesów konstrukcyjnych realizowanych przez roje robotów.
 
+<img width="1343" height="585" alt="image" src="https://github.com/user-attachments/assets/cebda960-48aa-4e3c-ad70-34cad42d8d06" />
+
 ### Inspiracja biologiczna
 Zachowania te są inspirowane działaniami owadów społecznych:
 - mrówki grupują larwy (brood clustering),
