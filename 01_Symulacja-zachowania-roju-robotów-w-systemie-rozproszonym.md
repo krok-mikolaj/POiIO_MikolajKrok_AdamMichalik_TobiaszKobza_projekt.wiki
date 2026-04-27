@@ -1,4 +1,4 @@
-# 🤖 Rój robotów w systemie rozproszonym
+# 🤖🐝🐜 Rój robotów w systemie rozproszonym
 ### Inteligencja zbiorowa i zachowania rojowe w systemach rozproszonych
 
 #### Autorzy projektu:
