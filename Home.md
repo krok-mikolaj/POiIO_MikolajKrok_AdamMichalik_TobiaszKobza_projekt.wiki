@@ -1,0 +1,1 @@
+Welcome to the POiIO_MikolajKrok_AdamMichalik_TobiaszKobza_projekt wiki!
