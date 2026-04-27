@@ -1,6 +1,6 @@
-## Formowanie wzorców (pattern formation)
+## Tworzenie formacji (pattern formation)
 
-**Formowanie wzorców** to zachowanie kolektywne w robotyce rojowej, w którym roboty rozmieszczają się w środowisku w regularny, powtarzalny sposób. Poprzez utrzymywanie między sobą ściśle określonych odległości, rój tworzy zorganizowane układy geometryczne, które mogą być wykorzystywane np. do równomiernego monitorowania lub pokrycia danego obszaru.
+**Tworzenie formacji** to zachowanie kolektywne w robotyce rojowej, w którym roboty rozmieszczają się w środowisku w regularny, powtarzalny sposób. Poprzez utrzymywanie między sobą ściśle określonych odległości, rój tworzy zorganizowane układy geometryczne, które mogą być wykorzystywane np. do równomiernego monitorowania lub pokrycia danego obszaru.
 
 ### Inspiracja biologiczna i fizyczna
 Zachowanie to czerpie inspirację zarówno z biologii (np. przestrzenne rozmieszczenie kolonii bakterii czy powstawanie wzorów na futrach zwierząt), jak i z fizyki (np. procesy powstawania kryształów czy regularny rozkład cząsteczek).
@@ -23,4 +23,4 @@ Gdy siły te się zrównoważą, rój samoistnie "zastyga" w pożądanym, stabil
 - Bardziej złożone wzorce wymagające od robotów dostępu do globalnych informacji (np. wspólnego azymutu za pomocą kompasu).
 
 ### Podsumowanie
-Formowanie wzorców pozwala rojowi na oddolne budowanie stabilnych i regularnych struktur przestrzennych, co jest kluczowe w zadaniach wymagających zorganizowanego i precyzyjnego rozmieszczenia wielu jednostek.
+Tworzenie formacji pozwala rojowi na oddolne budowanie stabilnych i regularnych struktur przestrzennych, co jest kluczowe w zadaniach wymagających zorganizowanego i precyzyjnego rozmieszczenia wielu jednostek.
