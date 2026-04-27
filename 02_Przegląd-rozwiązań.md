@@ -1,3 +1,5 @@
+### Przykładowe zachowania rojowe:
+
 * [Agregacja](Agregacja)
 
 * [drugie](%5BCaseStudy%5D-drugie)
