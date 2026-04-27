@@ -1,11 +1,11 @@
 ### Przykładowe zachowania rojowe:
 
-* [Agregacja](Agregacja)
+* [Agregacja](%5BCaseStudy%5D-Aggregation)
 
-* [drugie](%5BCaseStudy%5D-drugie)
+* [Tworzenie formacji](%5BCaseStudy%5D-Pattern formation)
 
-* [Formowanie łańcucha (chain formation)](Formowanie-łańcucha)
+* [Formowanie łańcucha](%5BCaseStudy%5D-Chain formation)
 
-* [Samoorganizacja i morfogeneza](Samoorganizacja-i-morfogeneza-%5BSelf‐assembly-&-Morphogenesis%5D)
+* [Samoorganizacja i morfogeneza](%5BCaseStudy%5D-Self-assembly and morphogenesis)
 
-* [Grupowanie i składanie obiektów](Grupowanie-i-składanie-obiektów)
+* [Grupowanie i składanie obiektów](%5BCaseStudy%5D-Clustering & Assembling)
