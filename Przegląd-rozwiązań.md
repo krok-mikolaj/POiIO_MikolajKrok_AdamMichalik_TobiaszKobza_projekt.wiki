@@ -1,5 +1,3 @@
-## Przegląd rozwiązań
-
 * [Agregacja](Agregacja)
 
 * [drugie](%5BCaseStudy%5D-drugie)
