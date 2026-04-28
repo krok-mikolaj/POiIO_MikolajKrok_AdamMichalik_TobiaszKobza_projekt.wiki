@@ -1,4 +1,4 @@
-* [Wstęp](01_Symulacja-zachowania-roju-robotów-w-systemie-rozproszonym
+* [Wstęp](01_Symulacja-zachowania-roju-robotów-w-systemie-rozproszonym)
 
 ### Przykładowe zachowania rojowe:
 
