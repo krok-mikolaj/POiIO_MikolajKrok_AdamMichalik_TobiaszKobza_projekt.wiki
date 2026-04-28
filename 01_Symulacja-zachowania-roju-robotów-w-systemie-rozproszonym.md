@@ -21,6 +21,12 @@ Zachowanie roju opiera się na trzech głównych zasadach:
 2.  **Interakcje lokalne:** Roboty komunikują się tylko z bezpośrednimi sąsiadami lub reagują na zmiany w środowisku (stygmergia).
 3.  **Prostota jednostek:** Indywidualne roboty są zazwyczaj tanie i mają ograniczoną moc obliczeniową, ale ich siła tkwi w liczebności.
 
+## Sposoby komunikacji
+
+- **Komunikacja bezpośrednia**, na przykład za pomocą sygnałów radiowych, podczerwieni czy nawet fizycznego dotyku. Roboty wymieniają się w ten sposób podstawowymi informacjami, np. o swoim położeniu czy napotkanej przeszkodzie.
+
+- **Komunikacja pośrednia(stygmergia)** to metoda podpatrzona u mrówek, które zostawiają za sobą ślady chemiczne (feromony), informując inne osobniki o drodze do pożywienia. Roboty mogą w podobny sposób modyfikować swoje otoczenie – zostawiając znaczniki, zmieniając temperaturę czy emitując światło – aby przekazać informację reszcie grupy bez potrzeby bezpośredniego kontaktu. Dzięki temu rój może efektywnie koordynować swoje działania na dużym obszarze, nawet jeśli poszczególne jednostki mają ograniczony zasięg komunikacji.
+
 ---
 
 ## Dlaczego systemy rozproszone?
