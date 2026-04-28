@@ -1,5 +1,7 @@
 * [Wstęp](01_Symulacja-zachowania-roju-robotów-w-systemie-rozproszonym)
 
+* [Założenia projektowe](02_Założenia-projektowe)
+
 ### Przykładowe zachowania rojowe:
 
 * [Agregacja](%5BCaseStudy%5D-Aggregation)
