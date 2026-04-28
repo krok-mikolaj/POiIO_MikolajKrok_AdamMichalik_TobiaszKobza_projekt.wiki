@@ -1,4 +1,4 @@
-# 🤖🐝🐜 Rój robotów w systemie rozproszonym
+# Rój robotów w systemie rozproszonym
 ### Inteligencja zbiorowa i zachowania rojowe w systemach rozproszonych
 
 #### Autorzy projektu:
@@ -6,7 +6,7 @@
 * Adam Michalik
 * Tobiasz Kobza
 
-## 📋 Czym jest rój robotów?
+## Czym jest rój robotów?
 
 Robotyka rojowa to podejście do koordynacji wielu robotów, które opiera się na wykorzystaniu dużej liczby bardzo prostych jednostek fizycznych. Inspiracją dla tego modelu jest **natura** – w szczególności zachowania mrówek, pszczół czy ptaków, które mimo braku centralnego dowodzenia, potrafią wykonywać niezwykle złożone zadania.
 
@@ -14,7 +14,7 @@ W systemie rozproszonym rój robotów definiujemy jako sieć autonomicznych agen
 
 ---
 
-## 🏛️ Filary zachowań rojowych
+## Filary zachowań rojowych
 
 Zachowanie roju opiera się na trzech głównych zasadach:
 
@@ -28,7 +28,7 @@ Zachowanie roju opiera się na trzech głównych zasadach:
 
 ---
 
-## ⚙️ Dlaczego systemy rozproszone?
+## Dlaczego systemy rozproszone?
 
 Traktowanie roju jako systemu rozproszonego niesie ze sobą konkretne korzyści inżynieryjne:
 
@@ -38,7 +38,7 @@ Traktowanie roju jako systemu rozproszonego niesie ze sobą konkretne korzyści 
 
 ---
 
-## 🚀 Przykładowe Algorytmy i Zachowania
+## Przykładowe Algorytmy i Zachowania
 
 W ramach systemów rozproszonych roboty realizują takie zadania jak:
 
@@ -49,7 +49,7 @@ W ramach systemów rozproszonych roboty realizują takie zadania jak:
 
 ---
 
-## 🛠️ Technologie i Narzędzia
+## Technologie i Narzędzia
 * **Języki:** C++, Python, Lua
 * **Symulatory:** ARGoS, Webots, Gazebo
 * **Frameworki:** ROS 2 (Robot Operating System), MAVLink
