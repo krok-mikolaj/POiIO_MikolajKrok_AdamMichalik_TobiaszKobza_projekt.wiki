@@ -24,10 +24,6 @@ Zachowanie roju opiera się na trzech głównych zasadach:
 
 ---
 
-
-
----
-
 ## Dlaczego systemy rozproszone?
 
 Traktowanie roju jako systemu rozproszonego niesie ze sobą konkretne korzyści inżynieryjne:
