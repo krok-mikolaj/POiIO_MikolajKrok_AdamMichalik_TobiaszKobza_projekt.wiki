@@ -10,7 +10,7 @@
 
 * [Formowanie łańcucha](%5BCaseStudy%5D-Chain-formation)
 
-* [Samoorganizacja i morfogeneza](%5BCaseStudy%5D-Self-assembly-and-morphogenesis)
+* [Samołączenie i morfogeneza](%5BCaseStudy%5D-Self-assembly-and-morphogenesis)
 
 * [Grupowanie i składanie obiektów](%5BCaseStudy%5D-Clustering-&-Assembling)
 
