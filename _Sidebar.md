@@ -2,6 +2,8 @@
 
 * [Założenia projektowe](02_Założenia-projektowe)
 
+* [Definicja klasy robota](03_Definicja-klasy-robota)
+
 ### Przykładowe zachowania rojowe:
 
 * [Agregacja](%5BCaseStudy%5D-Aggregation)
