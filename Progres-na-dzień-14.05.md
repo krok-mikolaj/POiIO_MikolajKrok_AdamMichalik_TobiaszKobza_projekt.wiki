@@ -13,7 +13,6 @@
 
 
 ### Podstawowe GUI
-
 ## GUI
 
 <img width="759" height="312" alt="image" src="https://github.com/user-attachments/assets/2b9ef04d-9e28-46cd-807f-84158d5cdec3" />
