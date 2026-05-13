@@ -12,6 +12,8 @@
 * obsługa konkretnych funkcji potrzebnych do sterowania robotami w określony dla mechaniki roju sposób,
 
 
+***
+
 # Podstawowe GUI
 ## GUI
 
@@ -25,8 +27,6 @@
 
 ## Konflikt wektora w CLI
 
-### W Robot.cpp
-### std::vector<Robot*>* robots_pnt = nullptr;
+W Robot.cpp <br> std::vector<Robot*>* robots_pnt = nullptr;
 
-### W MainWin.h
-### robots_pnt = new std::vector<Robot*>();
+W MainWin.h <br> robots_pnt = new std::vector<Robot*>();
