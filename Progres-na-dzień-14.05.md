@@ -1,4 +1,4 @@
-### Podstawowe klasy programu
+# Podstawowe klasy programu
 ## Stworzenie klasy robota
 * obliczane przy pomocy klasy Vector2D prędkość, położenie i przyspieszenie,
 * sterowanie siłą sterowania, prędkością,
