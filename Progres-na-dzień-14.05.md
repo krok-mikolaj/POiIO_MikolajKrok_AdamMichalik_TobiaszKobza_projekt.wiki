@@ -11,6 +11,10 @@
 ## Stworzenie klasy Swarm
 * obsługa konkretnych funkcji potrzebnych do sterowania robotami w określony dla mechaniki roju sposób,
 
+## Stworzenie metody cohesion() do algorytmu flockingu
+* Metoda powodująca grupowanie robotów w roju w lokalne grupy
+* Jedna z trzech metod potrzebna do prawidłowego funkcjonowania algorytmu flockingu
+
 
 ***
 
