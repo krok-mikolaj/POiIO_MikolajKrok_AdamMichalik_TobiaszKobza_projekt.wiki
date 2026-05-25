@@ -1,0 +1,102 @@
+Map = 500x500
+percepR = 150
+
+Cohesion test:
+
+// Behavior weights
+float sep_w = 0.0f;
+float align_w = 0.0f;
+float coh_w = 2.0f;
+
+Tick #200
+Robot 1 | Position [ 334.51, 221.363 ] | Velocity [ -1.17676, -1.10632 ]
+Robot 2 | Position [ 274.329, 168.366 ] | Velocity [ 0.622971, 0.386687 ]
+Robot 3 | Position [ 277.951, 175.117 ] | Velocity [ 1.00428, 0.533045 ]
+Robot 4 | Position [ 290.821, 184.285 ] | Velocity [ -0.307277, -0.109294 ]
+Robot 5 | Position [ 274.314, 168.761 ] | Velocity [ 0.633108, 0.374598 ]
+Robot 6 | Position [ 274.962, 170.333 ] | Velocity [ 0.716121, 0.416516 ]
+Robot 7 | Position [ 338.796, 219.692 ] | Velocity [ -0.415391, -0.512891 ]
+Robot 8 | Position [ 276.765, 173.8 ] | Velocity [ 0.913253, 0.481605 ]
+Robot 9 | Position [ 338.67, 220.39 ] | Velocity [ -0.488985, -0.568748 ]
+Robot 10 | Position [ 275.819, 171.413 ] | Velocity [ 0.795786, 0.480047 ]
+AvgPosition [ 295.671, 187.348 ]
+
+2 klastry:
+Roboty 1, 7 i 9 w okolicach [338,219]
+Reszta [274,175]
+
+Alignment test:
+
+Cohesion test:
+
+Map = 500x500
+percepR = 150
+
+// Behavior weights
+float sep_w = 0.0f;
+float align_w = 1.0f;
+float coh_w = 0.0f;
+
+Tick #200
+Robot 1 | Position [ 471.683, 306.108 ] | Velocity [ 2.39831, 1.80225 ]
+Robot 2 | Position [ 139.103, 352.385 ] | Velocity [ 2.39832, 1.80224 ]
+Robot 3 | Position [ 43.1697, 192.677 ] | Velocity [ 2.39832, 1.80224 ]
+Robot 4 | Position [ 57.5596, 297.359 ] | Velocity [ 2.39832, 1.80224 ]
+Robot 5 | Position [ 386.382, 207.336 ] | Velocity [ 2.39831, 1.80225 ]
+Robot 6 | Position [ 93.5344, 269.097 ] | Velocity [ 2.39832, 1.80224 ]
+Robot 7 | Position [ 40.7714, 203.3 ] | Velocity [ 2.39832, 1.80224 ]
+Robot 8 | Position [ 71.9495, 214.99 ] | Velocity [ 2.39832, 1.80224 ]
+Robot 9 | Position [ 146.298, 407.324 ] | Velocity [ 2.39832, 1.80224 ]
+Robot 10 | Position [ 119.916, 361.38 ] | Velocity [ 2.39832, 1.80224 ]
+AvgPosition [ 156.797, 281.015 ]
+
+Alignment działa idealnie!
+
+Separtion:
+
+// Behavior weights
+float sep_w = 1.5f;
+float align_w = 0.0f;
+float coh_w = 0.0f;
+
+Tick #200
+Robot 1 | Position [ 159.058, 479.945 ] | Velocity [ -1.36629, -0.544885 ]
+Robot 2 | Position [ 297.951, 423.871 ] | Velocity [ -0.777808, 0.743784 ]
+Robot 3 | Position [ 375.328, 260.306 ] | Velocity [ 0.624636, -1.85489 ]
+Robot 4 | Position [ 485.948, 11.4627 ] | Velocity [ 1.96826, 0.0751062 ]
+Robot 5 | Position [ 332.11, 11.9621 ] | Velocity [ -2.83985, -0.226685 ]
+Robot 6 | Position [ 234.109, 120.175 ] | Velocity [ -0.181496, 0.793762 ]
+Robot 7 | Position [ 19.0569, 155.653 ] | Velocity [ 0.296234, 0.843235 ]
+Robot 8 | Position [ 0.86205, 475.11 ] | Velocity [ -0.325614, -0.9644 ]
+Robot 9 | Position [ 42.6198, 344.444 ] | Velocity [ 1.32242, -1.62844 ]
+Robot 10 | Position [ 8.71591, 220.994 ] | Velocity [ 0.159198, 1.40611 ]
+AvgPosition [ 195.587, 250.406 ]
+
+Żaden z robotów na siebie nie nachodzi.
+
+Flocking razem:
+
+// Behavior weights
+float sep_w = 1.5f;
+float align_w = 1.0f;
+float coh_w = 2.0f;
+
+Tick #200
+Robot 1 | Position [ 411.219, 393.774 ] | Velocity [ -0.986435, -0.565022 ]
+Robot 2 | Position [ 16.377, 38.5576 ] | Velocity [ 0.907278, -0.54108 ]
+Robot 3 | Position [ 7.46483, 91.9407 ] | Velocity [ 2.00432, 0.0614608 ]
+Robot 4 | Position [ 4.79987, 119.034 ] | Velocity [ 0.916292, -1.04506 ]
+Robot 5 | Position [ 5.26005, 98.0165 ] | Velocity [ 1.39269, -0.0641506 ]
+Robot 6 | Position [ 486.217, 95.2521 ] | Velocity [ 2.42385, -0.896999 ]
+Robot 7 | Position [ 46.9961, 115.31 ] | Velocity [ 0.677171, -0.696491 ]
+Robot 8 | Position [ 7.84848, 86.5512 ] | Velocity [ 2.02024, -0.407652 ]
+Robot 9 | Position [ 9.11918, 81.1844 ] | Velocity [ 1.85502, -0.649945 ]
+Robot 10 | Position [ 495.114, 80.8238 ] | Velocity [ 0.867943, -0.270486 ]
+AvgPosition [ 148.922, 120.095 ]
+
+2 klastry:
+
+Roboty 3, 4, 5, 7, 8, 9 w okolicach [7-47, 81-119]
+Roboty 6 i 10 w okolicach [486-495, 80-95]
+Outliery: Roboty 1,2
+
