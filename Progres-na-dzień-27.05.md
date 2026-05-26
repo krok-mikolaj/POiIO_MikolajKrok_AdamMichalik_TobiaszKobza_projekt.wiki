@@ -80,6 +80,11 @@ class Swarm
 	};
 ```
 * Pierwsza metoda algorytmu flocking'u - **cohesion** - odpowiada za lokalne grupowanie się robotów w klastry (ławice ryb, klucze ptaków).
+
+<img width="217" height="145" alt="image" src="https://github.com/user-attachments/assets/19172c37-b0f1-4a95-928b-c3cdb65e7d5e" />
+
+Źródło: https://en.wikipedia.org/wiki/Boids
+
 ```
 Vector2D Swarm::cohesion(Robot* robot,const vector<Robot*>& swarm)
 {
@@ -104,17 +109,218 @@ Vector2D Swarm::cohesion(Robot* robot,const vector<Robot*>& swarm)
 	return steerF;
 }
 ```
+## Co zostało dodane od tamtego momentu:
+* Klasa **Robot** -> Dodanie metody getVelocity, aby mieć dostęp odczytu do prywatnego pola velocity obiektu klasy Robot (np. do wyświetlania)
+* Klasa **Swarm** -> Dodanie pozostałych 2 pozostałych metod algorytmu flocking, metodę flock, update oraz wrapEdges.
+```
+class Swarm
+	{
+	private:
+		// Swarm
+		std::vector<Robot*> swarm;
+
+		// Map size (widht and height)
+		float x_map, y_map; 
+
+		// Behavior weights
+		float sep_w = 1.5f;
+		float align_w = 1.0f;
+		float coh_w = 2.0f;
+
+	public:
+		Swarm(float x_map, float y_map, unsigned int num_r);
+		~Swarm(); // destructor which deletes all members of swarm object
+		const std::vector<Robot*>& getSwarm();
+		void addRobot(); // adds single Robot to the swarm
+		void removeRobot(); // removes single random Robot from the swarm
+
+		// Flocking methods
+		Vector2D cohesion(Robot* robot, const std::vector<Robot*>& swarm);
+//NEW
+		Vector2D seperation(Robot* robot, const std::vector<Robot*>& swarm);
+		Vector2D alignment(Robot* robot, const std::vector<Robot*>& swarm);
+		void flock(Robot* robot, const std::vector<Robot*>& swarm);
+		
+		void update();
+		void wrapEdges(Robot* robot);
+	};
+```
+
+* 2 metoda flocking'u - **seperation** - odpowiada za utrzymanie minimalnej odległości od sąsiadów robota, aby nie nastąpiły kolizje.
+
+<img width="217" height="145" alt="image" src="https://github.com/user-attachments/assets/ec8a2418-853a-4ae8-96f2-37fada88533a" />
+
+```
+Vector2D Swarm::seperation(Robot* robot, const vector<Robot*>& swarm)
+{
+
+	if (swarm.empty()) return Vector2D();
+
+	Vector2D S_pos; // Sum of steering force (respresented as target velocity) from all of the neighbors, dependend from how close they are to robot
+	Vector2D Dir; // Direction vector from robot to neighbor
+	unsigned int n = 0; // Number of neighbors in perception radius
+
+	for (Robot* bot : swarm)
+	{
+		float d = robot->position.distanceTo(bot->position); // distance to neighbor
+
+		if ((robot != bot) && (d < robot->percepR))
+		{	
+			Dir = robot->position - bot->position;
+			S_pos = S_pos + Dir.normalized() * (1.0f / d); // Steering force is inverse-proportional to the distance to a neighbor
+			n++;
+		}
+	}
+
+	if (n == 0) return Vector2D();
+
+	Vector2D t_Vel = S_pos * (1.0f / n);
+	t_Vel = t_Vel.normalized() * robot->maxSpeed;
+	Vector2D steerF = (t_Vel - robot->velocity) * robot->mass;
+	steerF.limit(robot->maxF);
+	return steerF;
+}
+```
+* 3 metoda flocking'u - **alignment** - odpowiada za zgodny kierunek każdego robota w lokalnym klastrze robotów (dążą do identycznego wektora prędkości).
+
+<img width="217" height="145" alt="image" src="https://github.com/user-attachments/assets/f52df64b-ad79-4e0e-bc1a-b22d96bc9723" />
+
+```
+Vector2D Swarm::alignment(Robot* robot, const vector<Robot*>& swarm)
+{
+	if (swarm.empty()) return Vector2D();
+
+	Vector2D S_vel; // Sum of velocities of all neighbors
+	unsigned int n = 0; // Number of neighbors in perception radius
+
+	for (Robot* bot : swarm)
+	{
+		if ((robot != bot) && (robot->position.distanceTo(bot->position) < robot->percepR))
+		{
+			S_vel = S_vel + bot->velocity;
+			n++;
+		}
+	}
+
+	if (n == 0) return Vector2D();
+
+	Vector2D t_Vel = S_vel * (1.0f / n);
+	t_Vel = t_Vel.normalized() * robot->maxSpeed;
+	Vector2D steerF = (t_Vel - robot->velocity) * robot->mass;
+	steerF.limit(robot->maxF);
+	return steerF;
+}
+```
+* Metoda **flock** - odpowiada za obliczenie sumarycznej wirtualnej siły kierującej, biorąc pod uwagę wszystkie 3 metody algorytmu (cohesion, alignment, separtion), a następnie przyłożenie jej do robota.
+
+```
+void Swarm::flock(Robot* robot, const vector<Robot*>& swarm)
+{
+	Vector2D steerF;
+	steerF = steerF + cohesion(robot, swarm) * coh_w;
+	steerF = steerF + seperation(robot, swarm) * sep_w;
+	steerF = steerF + alignment(robot, swarm) * align_w;
+	
+	robot->applyForce(steerF);
+}
+```
+* Metoda **update** - odpowiada za aktywację metody flock, dla każdego robota w roju, przy jednoczesnej aktualizacji jego wektora pozycji i prędkości.
+
+```
+void Swarm::update()
+{
+	for (Robot* robot : swarm) // Calculates steering force and new acceleration for each robot in exacts frame of time
+	{
+		flock(robot, swarm);
+	}
+
+	for (Robot* robot : swarm) // Corrects velocity and position regarding to steering force from flocking algorithm
+	{
+		robot->velocity = robot->velocity + robot->acceleration;
+		robot->velocity.limit(robot->maxSpeed);
+		robot->position = robot->position + robot->velocity;
+		robot->acceleration = Vector2D();
+		wrapEdges(robot);
+	}
+}
+```
+* Metoda **wrapEdges** - ogranicza poruszanie się robota do współrzędnych wynikających z wielkości mapy.
+
+```
+void Swarm::wrapEdges(Robot* robot)
+{
+	if(robot->position.x > x_map) robot->position.x = 0;
+	if(robot->position.x < 0) robot->position.x = x_map;
+	if(robot->position.y > y_map) robot->position.y = 0;
+	if(robot->position.y < 0) robot->position.y = y_map;
+}
+```
+
+## Testy poprawności działania zaimplementowanego algorytmu flockingu _flocking_Test.cpp_
+
+```
+#include <iostream>
+
+#include "Swarm.h"
+
+using namespace std;
+
+int main()
+{
+	Swarm Roj(500, 500, 10);
+	int i = 0;
+	int j = 1;
+	Vector2D P, V, S_P;
+
+	while (i <= 200)
+	{
+		Roj.update();
+		cout << "Tick #" << i << endl;
+		i++;
+
+		for (Robot* bot : Roj.getSwarm())
+		{
+			P = bot->getPosition();
+			V = bot->getVelocity();
+			S_P = S_P + P; 
+			cout << "Robot " << j << " | Position [ " << P.x << ", " << P.y << " ] | Velocity [ " << V.x << ", " << V.y << " ]\n";
+			j++;
+		}
+		S_P = S_P * (1.0f/j);
+		cout << "AvgPosition [ " << S_P.x << ", " << S_P.y << " ]\n";
+		j = 1;
+		cout << endl << endl;
+	}
+
+	return 0;
+}
+```
+***
+### Wyniki testów:
+
+**Parametry ogólne, dla każdej symulacji**
 
 Map = 500x500
+
 percepR = 150
 
-Cohesion test:
+iterations = 200
 
-// Behavior weights
+number of robots in swarm = 10
+
+***
+
+### Cohesion test:
+
+**Behavior weights**
+
 float sep_w = 0.0f;
+
 float align_w = 0.0f;
+
 float coh_w = 2.0f;
 
+```
 Tick #200
 Robot 1 | Position [ 334.51, 221.363 ] | Velocity [ -1.17676, -1.10632 ]
 Robot 2 | Position [ 274.329, 168.366 ] | Velocity [ 0.622971, 0.386687 ]
@@ -127,23 +333,27 @@ Robot 8 | Position [ 276.765, 173.8 ] | Velocity [ 0.913253, 0.481605 ]
 Robot 9 | Position [ 338.67, 220.39 ] | Velocity [ -0.488985, -0.568748 ]
 Robot 10 | Position [ 275.819, 171.413 ] | Velocity [ 0.795786, 0.480047 ]
 AvgPosition [ 295.671, 187.348 ]
+```
 
 2 klastry:
-Roboty 1, 7 i 9 w okolicach [338,219]
-Reszta [274,175]
+Roboty 1, 7 i 9 w okolicach [334-338,219-221]
+Reszta [274-290,168-184]
 
-Alignment test:
+***
+
+### Alignment test:
 
 Cohesion test:
 
-Map = 500x500
-percepR = 150
+**Behavior weights**
 
-// Behavior weights
 float sep_w = 0.0f;
+
 float align_w = 1.0f;
+
 float coh_w = 0.0f;
 
+```
 Tick #200
 Robot 1 | Position [ 471.683, 306.108 ] | Velocity [ 2.39831, 1.80225 ]
 Robot 2 | Position [ 139.103, 352.385 ] | Velocity [ 2.39832, 1.80224 ]
@@ -156,16 +366,23 @@ Robot 8 | Position [ 71.9495, 214.99 ] | Velocity [ 2.39832, 1.80224 ]
 Robot 9 | Position [ 146.298, 407.324 ] | Velocity [ 2.39832, 1.80224 ]
 Robot 10 | Position [ 119.916, 361.38 ] | Velocity [ 2.39832, 1.80224 ]
 AvgPosition [ 156.797, 281.015 ]
+```
 
-Alignment działa idealnie!
+Alignment działa wzorcowo. Wszystkie roboty podążają w tym samym kierunku.
 
-Separtion:
+***
 
-// Behavior weights
+### Separtion:
+
+**Behavior weights**
+
 float sep_w = 1.5f;
+
 float align_w = 0.0f;
+
 float coh_w = 0.0f;
 
+```
 Tick #200
 Robot 1 | Position [ 159.058, 479.945 ] | Velocity [ -1.36629, -0.544885 ]
 Robot 2 | Position [ 297.951, 423.871 ] | Velocity [ -0.777808, 0.743784 ]
@@ -178,16 +395,23 @@ Robot 8 | Position [ 0.86205, 475.11 ] | Velocity [ -0.325614, -0.9644 ]
 Robot 9 | Position [ 42.6198, 344.444 ] | Velocity [ 1.32242, -1.62844 ]
 Robot 10 | Position [ 8.71591, 220.994 ] | Velocity [ 0.159198, 1.40611 ]
 AvgPosition [ 195.587, 250.406 ]
+```
 
 Żaden z robotów na siebie nie nachodzi.
 
-Flocking razem:
+***
 
-// Behavior weights
+### Flocking razem:
+
+**Behavior weights**
+
 float sep_w = 1.5f;
+
 float align_w = 1.0f;
+
 float coh_w = 2.0f;
 
+```
 Tick #200
 Robot 1 | Position [ 411.219, 393.774 ] | Velocity [ -0.986435, -0.565022 ]
 Robot 2 | Position [ 16.377, 38.5576 ] | Velocity [ 0.907278, -0.54108 ]
@@ -200,6 +424,7 @@ Robot 8 | Position [ 7.84848, 86.5512 ] | Velocity [ 2.02024, -0.407652 ]
 Robot 9 | Position [ 9.11918, 81.1844 ] | Velocity [ 1.85502, -0.649945 ]
 Robot 10 | Position [ 495.114, 80.8238 ] | Velocity [ 0.867943, -0.270486 ]
 AvgPosition [ 148.922, 120.095 ]
+```
 
 2 klastry:
 
@@ -207,3 +432,4 @@ Roboty 3, 4, 5, 7, 8, 9 w okolicach [7-47, 81-119]
 Roboty 6 i 10 w okolicach [486-495, 80-95]
 Outliery: Roboty 1,2
 
+***
