@@ -1,3 +1,110 @@
+# Ukończenie backend'u do algorytmu flocking'u
+## Przypomnienie co było wcześniej:
+* Klasa **Vector2D** ułatwiająca matematyczne wektorowe operacje algebraiczne
+```
+class Vector2D{
+    public:
+        float x, y, maxMag;
+
+        Vector2D();
+        Vector2D(float x, float y, float maxMag);
+        Vector2D(float x, float y);
+        Vector2D(const Vector2D& c); // copy constructor
+
+        Vector2D operator+(const Vector2D& other) const;
+        Vector2D operator-(const Vector2D& other) const;
+        Vector2D operator*(float scalar) const;
+
+        float mag() const;
+        Vector2D normalized() const;
+        void limit(float maxMag);
+        float distanceTo(const Vector2D& other) const; 
+ };
+```
+* Klasa **Robot** zawierające podstawowe atrybuty i metody pojedyńczego robota potrzebne do symulacji ruchu w przestrzeni oraz do poprawnego działania algorytmów rojowych zachowań kolektywnych.
+
+``` 
+class Robot
+{
+    friend class Swarm;
+
+private:
+    Vector2D position;
+    Vector2D velocity;
+    Vector2D acceleration;
+    float rotation;    // theta rotation
+    float mass = 1.0f; // Robot weight 1kg
+
+    float percepR; // Perception radius - circle of vision of robot
+    float maxF; // Maximum steering force
+    float maxSpeed; // Maximum velocity
+
+public:
+    Robot(float x, float y);
+
+    Vector2D getPosition();
+    float getRotation();
+
+    void setPosition(float x, float y);
+    void setVelocity(float x, float y);
+    void setAcceleration(float x, float y);
+    void setRotation(float theta);
+    void applyForce(Vector2D& F);
+}; 
+```
+* Klasa **Swarm** zawiera vector wskaźników do poszczególnych robotów, które razem tworzą rój, parametry symulacji algorytmu flocking'u oraz metody edycji roju i algorytmu flocking'u.
+
+```
+class Swarm
+	{
+	private:
+		// Swarm
+		std::vector<Robot*> swarm;
+
+		// Map size (widht and height)
+		float x_map, y_map; 
+
+		// Behavior weights
+		float sep_w = 1.5f;
+		float alig_w = 1.0f;
+		float coh_w = 1.0f;
+
+	public:
+		Swarm(float x_map, float y_map, unsigned int num_r);
+		~Swarm(); // destructor which deletes all members of swarm object
+		void addRobot(); // adds single Robot to the swarm
+		void removeRobot(); // removes single random Robot from the swarm
+
+		// Flocking methods
+		Vector2D cohesion(Robot* robot, const std::vector<Robot*>& swarm);
+	};
+```
+* Pierwsza metoda algorytmu flocking'u - **cohesion** - odpowiada za lokalne grupowanie się robotów w klastry (ławice ryb, klucze ptaków).
+```
+Vector2D Swarm::cohesion(Robot* robot,const vector<Robot*>& swarm)
+{
+	Vector2D S_pos; // Sum of position of the group of robots
+	unsigned int n = 0; // Number of neighboars in perception radius
+
+	if (swarm.empty()) return Vector2D();
+
+	for (Robot* bot : swarm)
+	{
+		if ((robot != bot) && (robot->position.distanceTo(bot->position()) < robot->percepR)) // Checks if neighbor is in robot's visual field and if it isn't the same robot
+		{
+			S_pos = S_pos + bot->position;
+			n++;
+		}
+	}
+	if(n==0) return Vector2D();
+	Vector2D avgPos = S_pos * (1.0f / n);
+	Vector2D t_Vel = avgPos - robot->position; // Steers robot towards center of mass of local group of neighbors
+	t_Vel = t_Vel.normalized() * robot->maxSpeed;
+	Vector2D steerF = (t_Vel - robot->velocity) * robot->mass;
+	return steerF;
+}
+```
+
 Map = 500x500
 percepR = 150
 
