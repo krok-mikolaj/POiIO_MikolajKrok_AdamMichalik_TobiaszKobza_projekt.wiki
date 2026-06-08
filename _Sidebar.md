@@ -4,6 +4,8 @@
 
 * [Definicja klasy robota](03_Definicja-klasy-robota)
 
+* [Notka marektingowa](04_Notka-marketingowa)
+
 ### Przykładowe zachowania rojowe:
 
 * [Agregacja](%5BCaseStudy%5D-Aggregation)
