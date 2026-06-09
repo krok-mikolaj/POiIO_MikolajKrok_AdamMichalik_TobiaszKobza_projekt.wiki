@@ -6,6 +6,8 @@
 
 * [Notka marektingowa](04_Notka-marketingowa)
 
+* [Sposób wyświetlania robotów](Sposób-wyświetlania-robotów)
+
 ### Przykładowe zachowania rojowe:
 
 * [Agregacja](%5BCaseStudy%5D-Aggregation)
