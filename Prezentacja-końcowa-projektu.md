@@ -354,6 +354,46 @@ Outliery: Roboty 1,2
 
 ***
 
+## Dodanie przeszkód i celu
+
+```
+Vector2D Swarm::obstacleAvoidance(Robot* robot, const std::vector<Obstacle>& obs)
+{
+	if (obs.empty()) return Vector2D();
+	Vector2D sumForce;
+	bool hit = false;
+	for (const Obstacle& o : obs)
+	{
+		float d = robot->position.distanceTo(o.position);
+		float detectionRange = o.radius + robot->percepR * 0.5f;
+		if (d < detectionRange)
+		{
+			float surfaceDist = std::max(d - o.radius, 0.1f);
+			Vector2D away = (robot->position - o.position).normalized();
+			sumForce = sumForce + away * (detectionRange / surfaceDist) * robot->maxSpeed;
+			hit = true;
+		}
+	}
+	if (!hit) return Vector2D();
+	Vector2D desired = sumForce.normalized() * robot->maxSpeed;
+	Vector2D steerF = (desired - robot->velocity) * robot->mass;
+	steerF.limit(robot->maxF);
+	return steerF;
+}
+
+Vector2D Swarm::seekTarget(Robot* robot, const Vector2D& target)
+{
+	Vector2D toTarget = target - robot->position;
+	float d = toTarget.mag();
+	if (d < 1.0f) return Vector2D();
+	float speed = (d < slowRadius) ? robot->maxSpeed * (d / slowRadius) : robot->maxSpeed;
+	Vector2D desired = toTarget.normalized() * speed;
+	Vector2D steerF = (desired - robot->velocity) * robot->mass;
+	steerF.limit(robot->maxF);
+	return steerF;
+}
+```
+
 # Sposób wyświetlania robotów
  
 ## Problem z PictureBox
