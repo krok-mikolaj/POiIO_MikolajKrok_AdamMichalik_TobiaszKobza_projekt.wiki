@@ -7,6 +7,7 @@
 * [Notka marektingowa](04_Notka-marketingowa)
 
 * [Sposób wyświetlania robotów](Sposób-wyświetlania-robotów)
+* [Prezentacja końcowa projektu](Prezentacja-końcowa-projektu)
 
 ### Przykładowe zachowania rojowe:
 
